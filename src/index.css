@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #F7FAFB;
+  --surface-band-a: #ECF6F8;
+  --surface-band-b: #E6EEF5;
+  --surface-elevated: #FFFFFF;
+  --surface-rail: #F0F6F8;
+  --ink-primary: #0F172A;
+  --ink-muted: #334155;
+  --accent-primary: #007B8F;
+  --accent-contrast: #FFFFFF;
+  --accent-hover: #005F70;
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.34);
+  --hero-canvas-bg: #0F172A;
+  --hero-canvas-ink: #EDF4ED;
+  --hero-canvas-muted: #A3B3C6;
+  --hero-canvas-stroke: rgba(45, 212, 191, 0.28);
+  --hero-canvas-stroke-alt: rgba(56, 189, 248, 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --surface-canvas: #0B1120;
+  --surface-band-a: #101A2F;
+  --surface-band-b: #152238;
+  --surface-elevated: #121D32;
+  --surface-rail: #080D1A;
+  --ink-primary: #EDF4ED;
+  --ink-muted: #A3B3C6;
+  --accent-primary: #2DD4BF;
+  --accent-contrast: #08131B;
+  --accent-hover: #5EEAD4;
+  --border-subtle: rgba(237, 244, 237, 0.14);
+  --border-strong: rgba(237, 244, 237, 0.32);
+  --hero-canvas-bg: #070C17;
+  --hero-canvas-ink: #EDF4ED;
+  --hero-canvas-muted: #94A3B8;
+  --hero-canvas-stroke: rgba(45, 212, 191, 0.34);
+  --hero-canvas-stroke-alt: rgba(56, 189, 248, 0.24);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-canvas: var(--surface-canvas);
+  --color-band-a: var(--surface-band-a);
+  --color-band-b: var(--surface-band-b);
+  --color-elevated: var(--surface-elevated);
+  --color-rail: var(--surface-rail);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-hover: var(--accent-hover);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.vertical-rail-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@keyframes gateReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-content-reveal {
+  animation: gateReveal 450ms ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
