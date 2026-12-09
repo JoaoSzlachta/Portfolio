@@ -5,7 +5,6 @@ import {
   CloseIcon,
   MenuIcon,
   MoonIcon,
-  NavSectionIcon,
   SunIcon,
 } from './Icons';
 
@@ -56,7 +55,7 @@ export function Navbar({
           aria-label="Navegação principal"
           className="flex min-h-0 flex-1 items-center justify-center py-2"
         >
-          <ul className="m-0 flex list-none flex-col items-center justify-evenly gap-1.5 p-0">
+          <ul className="m-0 flex list-none flex-col items-center justify-evenly gap-2 p-0">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -65,7 +64,7 @@ export function Navbar({
                     href={item.href}
                     aria-current={isActive ? 'location' : undefined}
                     title={item.label}
-                    className={`group relative flex min-h-11 w-16 flex-col items-center justify-center gap-1 py-1.5 no-underline transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+                    className={`group relative flex min-h-11 w-16 flex-col items-center justify-center py-2 no-underline transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
                       isActive
                         ? 'text-accent'
                         : 'text-ink-muted hover:text-ink'
@@ -76,10 +75,6 @@ export function Navbar({
                       className={`absolute inset-y-1 left-0 w-0.5 transition-opacity ${
                         isActive ? 'bg-accent opacity-100' : 'opacity-0'
                       }`}
-                    />
-                    <NavSectionIcon
-                      sectionId={item.id}
-                      className="h-3.5 w-3.5 shrink-0"
                     />
                     <span className="vertical-rail-label text-[10px] leading-none font-medium tracking-[0.12em] uppercase">
                       {item.shortLabel}
@@ -156,11 +151,10 @@ export function Navbar({
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`flex min-h-12 items-center gap-3 border-b border-line px-2 py-3 text-lg font-medium no-underline transition-colors ${
+                      className={`flex min-h-12 items-center border-b border-line px-2 py-3 text-lg font-medium no-underline transition-colors ${
                         isActive ? 'text-accent' : 'text-ink'
                       }`}
                     >
-                      <NavSectionIcon sectionId={item.id} className="h-5 w-5" />
                       <span>{item.label}</span>
                     </a>
                   </li>
